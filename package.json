@@ -1,0 +1,130 @@
+{
+  "name": "codex-project-titles",
+  "displayName": "Codex Project Titles",
+  "description": "Automatically prefixes OpenAI Codex thread titles with the current VS Code project name, sequence, date, time, and branch.",
+  "version": "0.1.0",
+  "private": true,
+  "publisher": "local",
+  "license": "MIT",
+  "scripts": {
+    "lint": "eslint .",
+    "test": "node --test",
+    "check:syntax": "node --check extension.js && node --check lib/title-policy.js && node --check lib/state-store.js && node --check lib/thread-state.js && node --check lib/app-server-synchronizer.js && node --check lib/name-sync-state.js",
+    "check:types": "tsc --project jsconfig.json",
+    "check": "npm run lint && npm run check:syntax && npm run check:types && npm test",
+    "prepackage:vsix": "node -e \"require('node:fs').mkdirSync('output', { recursive: true })\"",
+    "package:vsix": "vsce package --allow-missing-repository --no-rewrite-relative-links --out output/codex-project-titles.vsix"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.1",
+    "@types/vscode": "1.95.0",
+    "@vscode/vsce": "3.9.2",
+    "eslint": "10.9.1",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "vscode": ">=1.95.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "codex",
+    "openai",
+    "threads",
+    "sessions",
+    "project",
+    "titles"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codexProjectTitles.prefixExisting",
+        "title": "Codex Project Titles: Prefix Existing Threads"
+      },
+      {
+        "command": "codexProjectTitles.renameHistorical",
+        "title": "Codex Project Titles: Rename Historical Session"
+      },
+      {
+        "command": "codexProjectTitles.showStatus",
+        "title": "Codex Project Titles: Show Status"
+      },
+      {
+        "command": "codexProjectTitles.resetSequence",
+        "title": "Codex Project Titles: Reset Project Sequence"
+      },
+      {
+        "command": "codexProjectTitles.openSettings",
+        "title": "Codex Project Titles: Open Settings"
+      }
+    ],
+    "configuration": {
+      "title": "Codex Project Titles",
+      "properties": {
+        "codexProjectTitles.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically prefix newly created Codex threads for the current workspace."
+        },
+        "codexProjectTitles.format": {
+          "type": "string",
+          "default": "[{project} #{seq}] {title}",
+          "description": "Title format. Tokens: {project}, {seq}, {seqRaw}, {title}, {date}, {time}, {branch}."
+        },
+        "codexProjectTitles.sequencePadding": {
+          "type": "number",
+          "default": 2,
+          "minimum": 1,
+          "maximum": 6,
+          "description": "Minimum digits for {seq}."
+        },
+        "codexProjectTitles.projectAliases": {
+          "type": "object",
+          "default": {},
+          "description": "Optional aliases keyed by workspace folder name or absolute workspace path, e.g. {\"rhythm-gpui\": \"RHYTHM\"}."
+        },
+        "codexProjectTitles.maxTitleLength": {
+          "type": "number",
+          "default": 120,
+          "minimum": 30,
+          "maximum": 300,
+          "description": "Maximum generated title length."
+        },
+        "codexProjectTitles.autoProcessWindowMinutes": {
+          "type": "number",
+          "default": 10,
+          "minimum": 1,
+          "maximum": 1440,
+          "description": "Only automatically process sessions updated within this many minutes. The manual Prefix Existing Threads command is not restricted by this value."
+        },
+        "codexProjectTitles.requireVsCodeSource": {
+          "type": "boolean",
+          "default": true,
+          "description": "Only modify threads reported by Codex app-server with the VS Code source. Turn off to include the default interactive CLI and VS Code sources."
+        },
+        "codexProjectTitles.codexExecutable": {
+          "type": "string",
+          "default": "codex",
+          "description": "Codex CLI executable used for the official app-server thread naming API. Set an absolute path if codex is not on the VS Code extension host PATH."
+        },
+        "codexProjectTitles.pollIntervalMs": {
+          "type": "number",
+          "default": 2500,
+          "minimum": 750,
+          "maximum": 30000,
+          "description": "Fallback Codex app-server polling interval for detecting new sessions."
+        },
+        "codexProjectTitles.debugLogging": {
+          "type": "boolean",
+          "default": false,
+          "description": "Write detailed detection and rename logs to the Codex Project Titles output channel."
+        }
+      }
+    }
+  }
+}

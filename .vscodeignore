@@ -1,0 +1,15 @@
+.github/**
+.gitignore
+.serena/**
+test/**
+node_modules/**
+output/**
+eslint.config.js
+jsconfig.json
+package-lock.json
+**/*.d.ts
+CONTRIBUTING.md
+SECURITY.md
+*.vsix
+*.tgz
+.DS_Store

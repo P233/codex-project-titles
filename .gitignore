@@ -1,0 +1,15 @@
+node_modules/
+coverage/
+
+.DS_Store
+.serena/
+.vscode/
+
+*.log
+*.tgz
+*.vsix
+!output/codex-project-titles.vsix
+
+.env
+.env.*
+!.env.example

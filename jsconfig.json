@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "checkJs": true,
+    "noEmit": true,
+    "target": "ES2022",
+    "module": "Node16",
+    "moduleResolution": "Node16",
+    "resolveJsonModule": true,
+    "baseUrl": ".",
+    "paths": {
+      "punycode": ["node_modules/@types/node/punycode.d.ts"],
+      "string_decoder": ["node_modules/@types/node/string_decoder.d.ts"]
+    },
+    "types": ["node", "vscode"],
+    "strict": false,
+    "skipLibCheck": true
+  },
+  "include": ["extension.js", "lib/**/*.js", "lib/**/*.d.ts"],
+  "exclude": ["node_modules", "output", "test"]
+}
